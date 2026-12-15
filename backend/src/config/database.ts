@@ -21,3 +21,17 @@ export async function checkDatabaseConnection(): Promise<boolean> {
         return false;
     }
 }
+
+export async function ensureUsersTable() {
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS users (
+        user_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        name VARCHAR(120) NOT NULL,
+        email VARCHAR(255) NOT NULL UNIQUE,
+        password_hash VARCHAR(255),
+        is_active BOOLEAN NOT NULL DEFAULT true,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+        );
+    `);
+}
